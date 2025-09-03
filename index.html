@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ghost Mirror</title>
+  <style>
+    body{
+      margin:0;
+      background:#000;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      height:100vh
+    }
+    #m{
+      width:90vw;
+      max-width:360px;
+      height:480px;
+      border:8px solid #666;
+      border-radius:14px;
+      background:radial-gradient(circle,#111 40%,#000 100%);
+      position:relative;
+      overflow:hidden
+    }
+    #g{
+      position:absolute;
+      inset:0;
+      background:url(https://i.ibb.co/4m9L7Gd/ghost.png) center/contain no-repeat;
+      opacity:0
+    }
+    #s{
+      margin-top:16px;
+      padding:12px 20px;
+      border:0;
+      border-radius:10px;
+      background:#c00;
+      color:#fff;
+      font-size:18px
+    }
+  </style>
+</head>
+<body>
+  <div id="m"><div id="g"></div></div>
+  <button id="s">▶ Start</button>
+
+  <audio id="bg" src="https://www.myinstants.com/media/sounds/creepy-ambience.mp3" loop></audio>
+  <audio id="w1" src="https://www.myinstants.com/media/sounds/creepy-whisper.mp3"></audio>
+  <audio id="l" src="https://www.myinstants.com/media/sounds/creepy-laugh.mp3"></audio>
+
+  <script>
+    const b=document.getElementById('s'),
+          g=document.getElementById('g'),
+          bg=document.getElementById('bg'),
+          w1=document.getElementById('w1'),
+          l=document.getElementById('l');
+
+    b.onclick=()=>{
+      b.style.display='none';
+      bg.volume=.35;
+      bg.play().catch(()=>{});
+
+      g.animate(
+        [{opacity:0,transform:'scale(.98)'},{opacity:.6,transform:'scale(1)'}],
+        {duration:3000,fill:'forwards'}
+      );
+
+      setTimeout(()=>{
+        w1.play().catch(()=>{});
+        g.animate(
+          [{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(-4px)'}],
+          {duration:4000,iterations:3}
+        );
+      },3200);
+
+      setTimeout(()=>{
+        l.play().catch(()=>{});
+        g.animate(
+          [{opacity:.6},{opacity:.2},{opacity:1},{opacity:.3},{opacity:.8}],
+          {duration:1200,iterations:3}
+        );
+      },8200);
+    };
+  </script>
+</body>
+</html>
